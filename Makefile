@@ -62,6 +62,23 @@ migrate-down:
 docker-build:
 	docker build -t clankertrap:latest .
 
+# Docker Compose (production)
+docker-up:
+	docker compose up -d
+
+docker-down:
+	docker compose down
+
+# Docker Compose (development with hot reload)
+dev-up-docker:
+	docker compose -f docker-compose.dev.yml up --build
+
+dev-down-docker:
+	docker compose -f docker-compose.dev.yml down
+
+dev-logs:
+	docker compose -f docker-compose.dev.yml logs -f | cat
+
 # Help
 help:
 	@echo "Available targets:"
@@ -79,4 +96,9 @@ help:
 	@echo "  migrate-up    - Run database migrations up"
 	@echo "  migrate-down  - Run database migrations down"
 	@echo "  docker-build  - Build Docker image"
+	@echo "  docker-up     - Run production container"
+	@echo "  docker-down   - Stop production container"
+	@echo "  dev-up-docker - Run dev (api+frontend) with hot reload"
+	@echo "  dev-down-docker - Stop dev stack"
+	@echo "  dev-logs      - Tail dev stack logs"
 	@echo "  help          - Show this help"

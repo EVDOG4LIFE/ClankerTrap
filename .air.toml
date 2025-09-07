@@ -1,0 +1,22 @@
+root = "."
+tmp_dir = "tmp/air"
+
+[build]
+cmd = "go build -o ./bin/clankertrap ./backend/cmd/clankertrap"
+bin = "./bin/clankertrap"
+full_bin = "./bin/clankertrap"
+include_ext = ["go", "tpl", "tmpl", "html"]
+exclude_dir = ["frontend", "node_modules", ".git", "dist", "bin", "tmp"]
+delay = 200
+kill_delay = 500
+
+[log]
+time = true
+
+[color]
+main = "white"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+

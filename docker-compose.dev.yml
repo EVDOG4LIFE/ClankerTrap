@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  api:
+    image: golang:1.22-bookworm
+    working_dir: /workspace
+    command: sh -c "go install github.com/cosmtrek/air@latest && air -c .air.toml"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: "/data/app.db"
+      LOG_LEVEL: "debug"
+      MAX_FILE_MB: "10"
+      MAX_DIM_PX: "8000"
+    volumes:
+      - .:/workspace
+      - go_mod_cache:/go/pkg/mod
+      - go_build_cache:/root/.cache/go-build
+      - clankertrap_dev_db:/data
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /workspace/frontend
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 3000"
+    environment:
+      - VITE_BACKEND_ORIGIN=http://api:8080
+    volumes:
+      - .:/workspace
+      - node_modules_cache:/workspace/frontend/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  go_mod_cache: {}
+  go_build_cache: {}
+  clankertrap_dev_db: {}
+  node_modules_cache: {}
+
+

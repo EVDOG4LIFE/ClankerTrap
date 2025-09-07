@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clankertrap:latest
+    ports:
+      - "8080:8080"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: "/app/data/app.db"
+      LOG_LEVEL: "info"
+      MAX_FILE_MB: "10"
+      MAX_DIM_PX: "8000"
+    volumes:
+      - clankertrap_data:/app/data
+    command: ["/app/clankertrap"]
+    restart: unless-stopped
+
+volumes:
+  clankertrap_data: {}
+
+# Scale with: docker compose up --scale app=3
+

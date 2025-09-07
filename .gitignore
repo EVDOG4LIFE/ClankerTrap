@@ -143,10 +143,10 @@ Thumbs.db
 .env.test.local
 .env.production.local
 
-# ClankerTrap specific
+#local shit
 data/
 bin/
+clankertrap
 *.db
 *.db-wal
 *.db-shm
-

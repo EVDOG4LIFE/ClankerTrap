@@ -1,0 +1,31 @@
+# VCS
+.git
+.gitignore
+
+# Node
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Go build artifacts
+bin
+coverage.out
+coverage.html
+
+# Editor/OS
+.DS_Store
+.idea
+.vscode
+
+# Local env and data (do not bake into image)
+.env*
+data/
+*.db
+*.db-*
+*.db.*
+
+# Test assets
+test/
+*test_image*
+watermarked_test*
+

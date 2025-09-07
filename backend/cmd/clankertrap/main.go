@@ -104,6 +104,8 @@ func main() {
 		OTELManager: otelManager,
 		Store:       database,
 		Validator:   validator,
+		KeyManager:  keyManager,
+		KeyPair:     keyPair,
 	}
 
 	server := api.NewServer(serverConfig)
